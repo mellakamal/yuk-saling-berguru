@@ -12,6 +12,7 @@ Supaya kurasi ulang bisa dilakukan:
 2. Periksa web dengan cara yang sama seperti kurasi pertama (lebar layar, halaman, dan mode yang sama), supaya skornya bisa dibandingkan.
 3. Cek tiap butir perbaikan lama satu per satu terhadap kriteria "Selesai kalau"-nya.
 4. Catat masalah baru yang muncul akibat perbaikan, misalnya layout HP rusak setelah section baru ditambahkan.
+5. Kalau kurasi sebelumnya menjalankan sapu halaman dan tautan, jalankan skripnya lagi dengan alamat dan batas `--maks` yang sama. Bandingkan tabelnya: tautan atau file yang dulu rusak dan sekarang terbuka berarti Selesai, yang masih rusak tetap di daftar, dan yang baru rusak dicatat sebagai masalah baru.
 
 ## Format di hasil
 Ganti bagian Ringkasan dan Skor per area dengan:

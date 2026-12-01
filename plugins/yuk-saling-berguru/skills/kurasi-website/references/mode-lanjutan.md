@@ -1,6 +1,6 @@
 # Mode Lanjutan
 
-Empat pemeriksaan tambahan. Kapan masing-masing jalan diatur di SKILL.md bagian 2.
+Enam pemeriksaan tambahan. Kapan masing-masing jalan diatur di SKILL.md bagian 2.
 
 ## A. Klien internasional
 Jalankan kalau web punya teks bahasa Inggris, harga dalam USD, link Fiverr/Upwork/VGen/Ko-fi, atau pengguna menyebut target luar negeri.
@@ -46,3 +46,51 @@ Jalankan hanya kalau pengguna meminta, menulis "kurasi lengkap", atau menyebut p
 |---|---|---|---|---|
 
 - Fokus ke pola yang bisa ditiru (struktur harga, cara menampilkan proses, CTA), bukan menyalin desain atau teks.
+
+## E. Sapu halaman dan tautan
+Jalankan kalau bahan berupa link live atau folder proyek. Tujuannya menemukan yang rusak di semua halaman, bukan hanya di beranda yang dibuka saat simulasi pembeli.
+
+1. Jalankan skrip:
+   `python3 -I scripts/sapu-tautan.py https://namaweb.com`
+   Untuk folder proyek, jalankan web di lokal dulu (misalnya `python3 -m http.server 8000` di folder web), lalu `python3 -I scripts/sapu-tautan.py http://localhost:8000`. Untuk web yang besar, batasi dengan `--maks 80`.
+2. Skrip menjelajahi semua halaman internal yang terhubung dari beranda, lalu mencatat:
+   - halaman yang tidak terbuka (404, 500, atau putus),
+   - gambar, CSS, skrip, video, dan PDF yang gagal dimuat,
+   - gambar atau video di atas sekitar 500 KB (sepuluh yang terberat),
+   - tautan keluar yang mati, misalnya Fiverr, VGen, Ko-fi, Linktree, Etsy, Trakteer, Saweria, dan media sosial,
+   - tautan media sosial yang berakhir di beranda atau halaman login platform, tanda nama akunnya salah atau akunnya sudah tidak ada.
+3. Galat console tidak terbaca oleh skrip. Kalau ada browser, buka tiap halaman utama dan catat pesan merah di console beserta halamannya.
+4. Cek manual yang tidak bisa dilakukan skrip:
+   - tautan keluar benar-benar ke akun milik brand ini, bukan akun lama, akun pribadi, atau akun orang lain dengan nama mirip,
+   - link WhatsApp membuka nomor yang benar dengan pesan pembuka terisi (cukup buka, jangan kirim),
+   - halaman yang dibuat JavaScript (React, Vue, builder tertentu) dibuka di browser, karena skrip hanya membaca HTML awal.
+
+Platform seperti Instagram dan LinkedIn sering membalas 403, 429, atau 999 untuk cek otomatis. Itu bukan tautan mati. Buka manual sebelum memasukkannya ke Daftar perbaikan.
+
+Semua temuan dari skrip ditulis sebagai Fakta, lengkap dengan alamat halaman tempat tautan itu berada. Halaman atau file yang gagal dimuat masuk Wajib. Tautan media sosial atau toko yang mati juga Wajib, karena pembeli yang mengecek akun itu akan berhenti di sana. Simpan tabel hasil skrip di file `KURASI-YYYY-MM-DD.md` supaya kurasi ulang bisa membandingkan.
+
+## F. Uji jalur order sampai ujung
+Jalankan **hanya kalau pemilik web memintanya** dengan jelas, misalnya "uji form order", "coba kirim order", atau "cek order sampai masuk". Tanpa permintaan itu, ikuti aturan simulasi pembeli: buka form dan link, tetapi jangan kirim apa pun.
+
+Tujuannya memastikan pesan calon pembeli benar-benar sampai. Form yang tampil rapi bisa saja tidak mengirim ke mana pun, misalnya karena alamat email penerima salah, Google Apps Script kedaluwarsa, kuota Formspree habis, atau notifikasi masuk ke spam.
+
+1. Tanyakan satu kali ke pemilik web: pesan order seharusnya masuk ke mana (email, Google Sheet, WhatsApp, Discord, dashboard toko), dan siapa yang akan mengecek.
+2. Isi form dengan data uji yang jelas bukan pembeli sungguhan:
+   - nama `UJI KURASI`, email milik pemilik web atau alamat yang ia sebutkan, catatan `Uji form oleh kurasi website, abaikan`,
+   - jangan pakai data orang lain, jangan isi data kartu atau pembayaran, dan berhenti sebelum langkah bayar.
+3. Kirim satu kali saja. Catat jam kirim dan pesan yang muncul di layar (halaman terima kasih, pesan galat, atau tidak ada tanggapan).
+4. Minta pemilik web mengecek tujuannya: pesan masuk atau tidak, berapa lama, isinya lengkap atau ada kolom yang hilang, dan apakah masuk ke folder spam.
+5. Cek juga balasan otomatis ke pembeli kalau web menjanjikannya, misalnya email konfirmasi atau nomor order.
+6. Setelah selesai, minta pemilik web menghapus pesan uji dari Sheet atau kotak masuknya supaya tidak tercampur dengan order sungguhan.
+
+Hasilnya masuk tabel "Uji jalur order":
+
+| Langkah | Hasil | Catatan |
+|---|---|---|
+| Form terkirim | Ya atau Tidak | pesan di layar |
+| Pesan sampai di tujuan | Ya, Tidak, atau Masuk spam | waktu sampai |
+| Isi lengkap | Ya atau Tidak | kolom yang hilang |
+| Balasan otomatis ke pembeli | Ya, Tidak, atau Tidak dijanjikan | |
+
+Pesan yang tidak sampai, masuk spam, atau kehilangan kolom penting adalah temuan Wajib, karena itu berarti order hilang tanpa ketahuan.
+

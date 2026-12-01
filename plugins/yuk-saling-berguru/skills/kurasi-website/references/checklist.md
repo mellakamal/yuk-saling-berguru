@@ -56,7 +56,7 @@ Pakai pertanyaan ini sebagai alat bantu, bukan formulir. Tidak semua pertanyaan 
 ## 9. Kecepatan dan teknis
 - Ukuran gambar besar (di atas sekitar 300 KB untuk gambar umum, atau di atas sekitar 500 KB untuk gambar utama dan karya unggulan)? Sudah format WebP/AVIF? Setiap gambar punya `width` dan `height`?
 - Ada kode yang tampil sebagai teks: tag tidak tertutup, `&nbsp;` atau `&amp;` mentah, komentar HTML, atau teks penanda seperti "Lorem ipsum"?
-- Ada file gagal dimuat (404), link mati, atau error di console?
+- Ada file gagal dimuat (404), link mati, atau error di console? Untuk semua halaman sekaligus, pakai sapu halaman dan tautan (`references/mode-lanjutan.md` bagian E).
 - Favicon ada? HTTPS aktif?
 - Ada video atau embed berat yang dimuat otomatis di atas halaman?
 
