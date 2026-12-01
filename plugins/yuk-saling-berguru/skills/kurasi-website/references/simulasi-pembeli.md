@@ -16,7 +16,7 @@ Dengan browser di lebar HP (sekitar 390px), coba selesaikan tugas berikut secara
 2. Temukan karya yang mirip dengan kebutuhan saya.
 3. Cari tahu kisaran harga dan apa yang saya dapat.
 4. Cari tahu cara memesan dan apa yang terjadi setelahnya.
-5. Mulai pesan: klik tombol WA atau buka form. **Jangan kirim pesan atau submit form.** Cukup cek bahwa link terbuka dengan benar dan isi pesan pembukanya masuk akal.
+5. Mulai pesan: klik tombol WA atau buka form. **Jangan kirim pesan atau submit form.** Cukup cek bahwa link terbuka dengan benar dan isi pesan pembukanya masuk akal. Pengiriman sungguhan hanya lewat uji jalur order (`references/mode-lanjutan.md` bagian F), dan hanya kalau pemilik web memintanya.
 6. Cari bukti bahwa studio ini bisa dipercaya.
 
 Kalau bahan hanya screenshot atau kode, lakukan simulasi dari apa yang terlihat dan tulis bahwa ini simulasi tanpa klik nyata.
