@@ -36,7 +36,8 @@ krusial, esensial, signifikan, optimal, holistik, sinergi, lanskap, menyelami, m
 ## Yang dipakai sebagai gantinya
 
 - Bahasa Indonesia santai yang sopan, seperti ngobrol dengan tim. Sapa pembaca dengan "kamu" kalau panduan atau pesan ditujukan ke artist atau tim. Di slide, pakai bentuk netral atau "kita".
-- Kalimat pendek dan konkret. Sebut benda, angka, nama tombol, nama file.
+- Kalimat konkret. Sebut benda, angka, nama tombol, nama file.
+- Utamakan kalimat pendek, tapi campur dengan kalimat sedang supaya ritmenya hidup. Deretan kalimat yang semuanya sama pendek juga terdengar seperti mesin.
 - Kata sehari-hari: "cek" bukan "verifikasi", "pakai" bukan "gunakan" kalau konteksnya santai, "bareng" atau "bersama" (di slide tulis "bersama").
 - Nama orang dan sapaannya mengikuti ejaan dari penulis.
 - Kata daerah dan Inggris yang belum baku boleh ditulis miring, dan satu istilah ditulis seragam.
@@ -49,6 +50,18 @@ Setiap brand perlu suara dan tampilan sendiri. Teks dan desain yang terasa seper
 1. Contoh di dalam skill ini hanya menunjukkan pola. Jangan disalin mentah, diterjemahkan langsung, atau dijadikan cetakan.
 2. Sebelum menyerahkan teks publik (hook, caption, bio, ToS, FAQ, pengumuman, judul halaman), cek bahwa kalimatnya tidak sama dengan contoh di skill mana pun dari plugin ini. Kalau sama atau hampir sama, tulis ulang.
 3. Teks ditulis dari kata-kata, aturan, dan cerita studio itu sendiri: Profil Brand, jawaban pertanyaan pembeda, caption atau balasan lama, dan bahan dari artist.
+
+## Merapikan teks yang sudah jadi
+
+Dipakai saat pengguna menempelkan teks yang sudah ada (tulisan tim, draf dari AI lain, caption lama) lalu minta dirapikan, dibuat lebih alami, atau dicek apakah terasa seperti tulisan AI.
+
+1. **Bedah dulu.** Tandai bagian yang terasa AI dalam tabel singkat: kutipan pendek dari teks, alasannya (merujuk aturan di skill ini), dan usulan gantinya.
+2. **Tulis ulang hanya bagian yang ditandai.** Kalimat yang sudah wajar dibiarkan.
+3. **Jangan mengarang.** Makna, fakta, angka, nama, dan urutan isi tidak berubah. Jangan menambah informasi, klaim, atau contoh yang tidak ada di teks asli. Kalau ada yang kurang jelas, tanyakan, jangan dilengkapi sendiri.
+4. **Pertahankan suara penulisnya.** Sapaan, kata khas, bahasa daerah, dan emoji yang memang gaya penulis tetap dipakai. Hasilnya harus terdengar seperti penulis itu sendiri, bukan seperti Claude.
+5. **Serahkan dua hal:** teks utuh yang sudah dirapikan, lalu daftar singkat perubahan supaya penulis bisa mencoret yang tidak ia setujui.
+
+Kalau pengguna hanya minta dicek, berhenti di langkah 1.
 
 ## Angka di pesan WhatsApp
 
@@ -69,3 +82,4 @@ WhatsApp otomatis membaca deretan angka bertitik seperti 5.000.000 sebagai nomor
 6. Kalau teksnya untuk slide, cari juga "kamu", "aku", "supaya", dan kata obrolan. Hasilnya harus nol.
 7. Kalau teksnya untuk publik, bandingkan dengan contoh di skill plugin ini. Tidak boleh ada kalimat yang sama.
 8. Kalau teksnya untuk WhatsApp, cek setiap nominal dan angka panjang sudah diapit backtick.
+9. Kalau merapikan teks orang lain, bandingkan dengan aslinya. Tidak boleh ada fakta, angka, atau nama yang bertambah, berubah, atau hilang.
