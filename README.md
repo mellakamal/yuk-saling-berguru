@@ -1,12 +1,15 @@
 # Yuk Saling Berguru
 
-Plugin Claude untuk peserta kelas Yuk Saling Berguru. Isinya 5 skill:
+Plugin Claude untuk peserta kelas Yuk Saling Berguru. Isinya 8 skill:
 
 1. Resume meeting
 2. Slide presentasi
 3. Tulisan tanpa gaya AI
 4. Pemandu Brand Hub
 5. Bangun website
+6. Bangun website di Claude Code
+7. Kurasi website
+8. Judul sesi
 
 Penjelasan tiap skill ada di [plugins/yuk-saling-berguru/README.md](plugins/yuk-saling-berguru/README.md).
 
