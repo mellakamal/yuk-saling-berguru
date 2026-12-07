@@ -1,9 +1,9 @@
 {
   "name": "yuk-saling-berguru",
-  "version": "0.7.7",
-  "description": "Kumpulan skill untuk peserta kelas Yuk Saling Berguru: resume meeting, slide presentasi, tulisan tanpa gaya AI, pemandu Brand Hub, dan bangun website dari nol untuk non-programmer (di chat dan di Claude Code), dan kurasi website yang sudah jadi.",
+  "version": "0.8.0",
+  "description": "Kumpulan skill untuk peserta kelas Yuk Saling Berguru: resume meeting, slide presentasi, tulisan tanpa gaya AI, pemandu Brand Hub, dan bangun website dari nol untuk non-programmer (di chat dan di Claude Code), kurasi website yang sudah jadi, dan judul sesi chat yang rapi.",
   "author": {
     "name": "Tim Yuk Saling Berguru"
   },
-  "keywords": ["resume meeting", "slide", "branding", "website", "kurasi website", "bahasa indonesia"]
+  "keywords": ["resume meeting", "slide", "branding", "website", "kurasi website", "judul chat", "bahasa indonesia"]
 }
