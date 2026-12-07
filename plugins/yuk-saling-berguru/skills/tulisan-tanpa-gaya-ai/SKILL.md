@@ -26,6 +26,7 @@ Untuk isi slide, aturan `slide-presentasi` menang bila berbeda dengan skill ini.
 - Kalimat penutup yang terdengar seperti kata mutiara ("Sedikit tapi hidup lebih baik daripada banyak tapi sepi"). Ganti dengan saran yang konkret.
 - Pertanyaan retoris lalu dijawab sendiri ("Kenapa ini penting? Karena...").
 - Daftar tiga kata berirama ("cepat, tepat, dan hemat") kalau tidak benar-benar perlu.
+- Kalimat potongan dramatis yang patah-patah seperti iklan ("Simpel. Cepat. Beres.", "Hasilnya? Luar biasa.").
 - Pembuka basa-basi ("Berikut adalah", "Mari kita", "Di era digital ini", "Perlu diingat bahwa").
 - Penutup rangkuman ("Kesimpulannya", "Dengan kata lain", "Pada akhirnya").
 
@@ -37,7 +38,7 @@ krusial, esensial, signifikan, optimal, holistik, sinergi, lanskap, menyelami, m
 
 - Bahasa Indonesia santai yang sopan, seperti ngobrol dengan tim. Sapa pembaca dengan "kamu" kalau panduan atau pesan ditujukan ke artist atau tim. Di slide, pakai bentuk netral atau "kita".
 - Kalimat konkret. Sebut benda, angka, nama tombol, nama file.
-- Utamakan kalimat pendek, tapi campur dengan kalimat sedang supaya ritmenya hidup. Deretan kalimat yang semuanya sama pendek juga terdengar seperti mesin.
+- Satu kalimat satu gagasan, panjangnya bervariasi. Hindari kalimat panjang berbelit, juga deretan kalimat yang sama pendeknya.
 - Kata sehari-hari: "cek" bukan "verifikasi", "pakai" bukan "gunakan" kalau konteksnya santai, "bareng" atau "bersama" (di slide tulis "bersama").
 - Nama orang dan sapaannya mengikuti ejaan dari penulis.
 - Kata daerah dan Inggris yang belum baku boleh ditulis miring, dan satu istilah ditulis seragam.
