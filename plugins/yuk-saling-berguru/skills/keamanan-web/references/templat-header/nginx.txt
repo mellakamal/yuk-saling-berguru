@@ -1,0 +1,28 @@
+# Templat untuk Nginx (VPS sendiri).
+# Taruh di dalam blok server yang melayani HTTPS. Setelah mengubah, jalankan `sudo nginx -t` sebelum `sudo systemctl reload nginx`.
+# Catatan: add_header di dalam blok location menimpa semua add_header dari blok server. Kalau ada location dengan add_header sendiri, salin baris ini ke sana juga.
+
+# Pengalihan HTTP ke HTTPS (HDR-01), di blok server port 80:
+# server {
+#   listen 80;
+#   server_name contoh.com www.contoh.com;
+#   return 301 https://$host$request_uri;
+# }
+
+server_tokens off;
+autoindex off;
+
+add_header Strict-Transport-Security "max-age=31536000" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+add_header Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'" always;
+
+# File tersembunyi (kecuali .well-known), catatan, cadangan, dan source map ditolak.
+location ~ /\.(?!well-known) { deny all; }
+location ~* \.(md|markdown|bak|old|orig|swp|sql|zip|tar|gz|7z|rar|log|map|env|ini|sh|lock|ya?ml)$ { deny all; }
+
+# Untuk aplikasi Node atau PHP di belakang Nginx, sembunyikan header versi dari aplikasi:
+proxy_hide_header X-Powered-By;
+fastcgi_hide_header X-Powered-By;

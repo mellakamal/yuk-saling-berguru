@@ -8,8 +8,8 @@
     {
       "name": "yuk-saling-berguru",
       "source": "./plugins/yuk-saling-berguru",
-      "description": "Kumpulan skill untuk peserta kelas Yuk Saling Berguru: resume meeting, slide presentasi, tulisan tanpa gaya AI, pemandu Brand Hub, dan bangun website dari nol untuk non-programmer (di chat dan di Claude Code), kurasi website yang sudah jadi, dan judul sesi chat yang rapi.",
-      "version": "0.8.0"
+      "description": "Kumpulan skill untuk peserta kelas Yuk Saling Berguru: resume meeting, slide presentasi, tulisan tanpa gaya AI, pemandu Brand Hub, dan bangun website dari nol untuk non-programmer (di chat dan di Claude Code), kurasi website yang sudah jadi, audit keamanan website, dan judul sesi chat yang rapi.",
+      "version": "0.9.0"
     }
   ]
 }
