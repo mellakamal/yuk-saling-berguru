@@ -6,7 +6,8 @@ Struktur wajib, berurutan:
 
 ### 1. Ringkasan
 - Alamat website, tanggal audit, profil web.
-- Jumlah temuan per tingkat, dalam satu baris. Contoh: "Kritis 1, Tinggi 0, Sedang 3, Rendah 2."
+- Versi yang tayang dan versi di folder proyek (commit atau tanggal), kalau berbeda.
+- Jumlah temuan per tingkat, dalam satu baris, menurut keadaan website yang tayang. Contoh: "Kritis 1, Tinggi 0, Sedang 3, Rendah 2."
 - Satu kalimat tentang hal paling mendesak, atau "Tidak ditemukan temuan pada bagian yang diperiksa."
 - Kalau audit dijalankan di sesi yang sama dengan penulisan kode, sebutkan di sini (aturan 8).
 

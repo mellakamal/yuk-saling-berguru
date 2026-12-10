@@ -28,8 +28,8 @@ Modul ini berisi uji aktif. Uji aktif (AKS-02, AKS-03, AKS-05) hanya boleh dijal
 ## AKS-05. Batas percobaan login
 - **Cara:** baca kode login. Di lokal atau staging, kirim 10 percobaan login gagal berturut-turut.
 - **Lulus jika:** semua syarat ini terpenuhi.
-  - Ada batas per alamat IP, misalnya paling banyak 10 percobaan gagal per 15 menit.
-  - Ada batas per akun, karena penyerang bisa berganti IP. Batas per akun wajib berupa jeda yang makin lama (misalnya 1 menit, lalu 5 menit, lalu 15 menit), bukan kunci permanen, supaya orang luar tidak bisa mengunci pemilik akun dengan sengaja.
+  - Ada batas per alamat IP: paling banyak 30 percobaan gagal per 15 menit. Angka 30 memberi ruang untuk kantor atau studio yang banyak penggunanya memakai satu IP.
+  - Ada batas per akun, karena penyerang bisa berganti IP: jeda dimulai paling lambat setelah 10 percobaan gagal. Batas per akun wajib berupa jeda yang makin lama (misalnya 1 menit, lalu 5 menit, lalu 15 menit), bukan kunci permanen, supaya orang luar tidak bisa mengunci pemilik akun dengan sengaja.
   - Login berhasil setelah jeda tetap bisa dilakukan pemilik akun, dan admin punya cara membuka jeda.
   - Kalau aplikasi mengirim email, pemilik akun diberi tahu setelah 10 percobaan gagal.
 - **Tingkat kalau gagal:** Tinggi kalau tidak ada batas sama sekali. Sedang kalau hanya ada salah satu (per IP atau per akun).
@@ -72,3 +72,8 @@ Modul ini berisi uji aktif. Uji aktif (AKS-02, AKS-03, AKS-05) hanya boleh dijal
   4. Beri perhatian khusus ke pintu yang menggabungkan banyak data sekaligus: laporan, ekspor, pencarian, dasbor ringkasan, dan fitur AI yang diberi konteks dari database.
 - **Lulus jika:** tidak ada pintu yang mengembalikan data di luar lingkup peran pemanggil.
 - **Tingkat kalau gagal:** Tinggi. Kritis kalau datanya keuangan atau data pribadi dan bisa diambil oleh akun biasa.
+
+## AKS-13. File unggahan pribadi hanya bisa dibuka yang berhak
+- **Cara:** cari folder unggahan yang disajikan langsung (misalnya `express.static('uploads')`, folder `public/uploads`, bucket penyimpanan publik). Cek jenis file yang ada di sana.
+- **Lulus jika:** file yang berisi data pribadi atau dokumen internal (surat, slip, identitas, kontrak) disajikan lewat route yang memeriksa login dan wewenang, atau lewat tautan bertanda tangan yang kedaluwarsa. Nama file acak saja tidak cukup, karena tautan yang pernah dibagikan bisa dibuka siapa saja selamanya.
+- **Tingkat kalau gagal:** Sedang kalau file berisi data pribadi. Rendah kalau isinya memang untuk publik (gambar profil, gambar produk).

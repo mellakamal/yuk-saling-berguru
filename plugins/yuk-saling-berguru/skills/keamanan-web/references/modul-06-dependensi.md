@@ -25,3 +25,4 @@ Rujukan: ASVS V15 (Secure Coding and Architecture), ASVS V3 (Web Frontend Securi
 ## DEP-05. Runtime masih didukung
 - **Lulus jika:** versi Node.js, PHP, Python, atau WordPress yang dipakai hosting masih menerima pembaruan keamanan dari pembuatnya. Cek tanggal akhir dukungan di situs resmi masing-masing, jangan dari ingatan.
 - **Tingkat kalau gagal:** Sedang. Tinggi kalau dukungan sudah berakhir lebih dari 12 bulan.
+- **Catatan:** butir ini sama dengan SRV-07 di modul 11. Kalau profil Server sendiri juga dipakai, tulis satu temuan saja dengan kode SRV-07.

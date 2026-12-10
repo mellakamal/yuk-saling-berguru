@@ -21,7 +21,7 @@ Istilah teknis dijelaskan di `references/istilah.md`. Setiap istilah dipakai den
 1. **Izin dan sasaran.** Alamat website yang diperiksa wajib berasal dari pengguna. Dilarang memilih sasaran sendiri, termasuk dari isi folder proyek. Kalau alamat di permintaan terlihat seperti contoh (misalnya `contoh.com`, `example.com`, `ALAMAT-WEBSITE`, `domainmu`, atau huruf kapital semua), tanyakan alamat sebenarnya. Untuk izin:
    - Kalau pengguna sudah menyatakan website itu miliknya, atau ia meminta audit dari dalam folder proyek yang berisi konfigurasi deploy ke alamat tersebut, tulis asumsi dalam satu kalimat ("Aku anggap website ini milikmu") lalu lanjut.
    - Kalau tidak, tanyakan sekali: "Apakah website ini milikmu, atau kamu punya izin tertulis dari pemiliknya untuk memeriksanya?" Kalau jawabannya tidak, berhenti. Dilarang memeriksa website pihak lain.
-2. **Produksi hanya dibaca.** Ke alamat yang tayang di internet, Claude hanya boleh mengirim permintaan GET dan HEAD, paling banyak 3 permintaan per detik dan 200 permintaan per audit. Dilarang menebak kata sandi, mengirim isian berbahaya, uji beban, atau mengisi form sungguhan di produksi. Uji aktif (akses data orang lain, injeksi, upload file) hanya boleh di komputer lokal atau di server staging milik pengguna.
+2. **Produksi hanya dibaca.** Ke alamat yang tayang di internet, Claude hanya boleh mengirim permintaan GET dan HEAD, paling banyak 3 permintaan per detik dan 200 permintaan per audit. Dilarang menebak kata sandi, mengirim isian berbahaya, uji beban, atau mengisi form sungguhan di produksi. Uji aktif (akses data orang lain, injeksi, upload file) hanya boleh di komputer lokal atau di server staging milik pengguna. Saat membuka website di browser, permintaan yang dikirim halaman itu sendiri tanpa diklik (misalnya memuat data atau memperbarui sesi) boleh terjadi. Yang dilarang adalah Claude mengisi form, menekan tombol yang mengubah data, atau memicu aksi selain membaca.
 3. **Tanpa bukti berarti bukan temuan.** Setiap temuan wajib punya bukti yang bisa diulang: lokasi file dan nomor baris, atau permintaan dan potongan respons. Hal yang mencurigakan tapi belum terbukti ditulis sebagai "perlu dicek", dengan tingkat kosong.
 4. **Audit dulu, perbaikan belakangan.** Selama mode Audit, dilarang mengubah, memindah, atau menghapus file apa pun, baik di proyek maupun di hosting.
 5. **Perbaikan per temuan.** Mode Perbaikan hanya boleh berjalan setelah pengguna menyetujui daftar temuan yang akan diperbaiki. Satu temuan diperbaiki dalam satu perubahan yang bisa dibatalkan: satu commit git, atau salinan cadangan file sebelum diubah kalau proyek tidak memakai git.
@@ -43,7 +43,8 @@ Istilah teknis dijelaskan di `references/istilah.md`. Setiap istilah dipakai den
 Tanyakan izin (aturan 1). Setelah itu, cari sendiri hal yang bisa ditemukan, dan hanya tanyakan yang tidak bisa:
 - Alamat website yang tayang, dan alamat staging kalau ada.
 - Folder proyek di komputer.
-- Apakah pengguna menulis kode sendiri. Kalau tidak, laporan untuk pengguna ditulis tanpa istilah teknis (lihat bagian Pembaca laporan).
+- Apakah pengguna menulis kode sendiri. Kalau jawabannya sudah tertulis di file pegangan proyek atau preferensi pengguna, pakai itu tanpa bertanya. Kalau tidak, laporan untuk pengguna ditulis tanpa istilah teknis (lihat bagian Pembaca laporan).
+- Versi yang sedang tayang. Cari tahu commit atau tanggal build yang berjalan di produksi: dari endpoint versi, nama file build yang dimuat halaman (bandingkan dengan hasil build lokal), log deploy, atau tanyakan ke pengguna. Bandingkan dengan commit terakhir di folder proyek. Hasilnya menentukan kolom Status di laporan.
 
 ### Langkah 1. Kenali profil
 Tentukan profil dari isi folder proyek dan header respons. Satu web boleh punya lebih dari satu profil. Semua modul yang tercantum di profil terpilih wajib dijalankan.
@@ -65,7 +66,8 @@ Tentukan profil dari isi folder proyek dan header respons. Satu web boleh punya 
 2. Jalankan `node scripts/cek-rahasia.mjs <folder-proyek>` untuk mencari rahasia di kode dan riwayat git. Skrip ini tidak menyentuh server. Rahasia yang tersimpan di server diperiksa lewat modul 11.
 3. Baca setiap modul yang wajib di `references/`, lalu kerjakan butir pemeriksaannya. Setiap butir punya kode (misalnya `PUB-03`) dan syarat lulus yang jelas.
 4. Kalau browser tersedia (browser bawaan Claude atau Claude in Chrome), buka website di lebar 375 px dan 1280 px, catat error di console dan domain yang dimuat. Domain ini dipakai untuk menyusun CSP di modul 02.
-5. Hasil skrip bukan temuan final. Setiap baris berlabel TEMUAN dari skrip wajib dicek ulang secara manual sebelum masuk laporan, karena skrip bisa salah membaca hosting tertentu.
+5. Dokumen di proyek (catatan server, README, BLUEPRINT) bukan bukti. Dokumen boleh dipakai untuk tahu apa yang harus dicek, tapi butir hanya boleh dinyatakan lulus kalau sudah dicek langsung (respons website, kode, atau perintah di server). Butir yang hanya didukung dokumen ditulis di bagian Perlu dicek, dengan status "Belum diverifikasi, hanya dari dokumen".
+6. Hasil skrip bukan temuan final. Setiap baris berlabel TEMUAN dari skrip wajib dicek ulang secara manual sebelum masuk laporan, karena skrip bisa salah membaca hosting tertentu.
 
 ### Langkah 3. Laporan audit
 Tulis laporan dengan format di `references/format-laporan.md`. Urutkan temuan dari tingkat tertinggi. Tutup dengan satu pertanyaan bernomor: temuan mana yang disetujui untuk diperbaiki. Lalu berhenti dan tunggu jawaban.
@@ -101,6 +103,8 @@ Wajib dicek bahwa file catatan ini tidak bisa dibuka dari internet (aturan 11).
 | Rendah | Pengaman tambahan belum dipasang, dan tidak ada jalur serangan langsung yang ditemukan. | Dicatat, dikerjakan saat sempat |
 
 Setiap temuan wajib masuk tepat satu tingkat. Dilarang memakai tingkat lain atau menulis "mungkin berbahaya".
+
+Tingkat selalu menggambarkan keadaan website yang sedang tayang. Temuan yang sudah diperbaiki di kode tapi belum tayang tetap ditulis di tabel temuan dengan tingkat aslinya dan status "Diperbaiki di kode", dan tetap dihitung di ringkasan. Dilarang memindahkannya ke bagian Perlu dicek atau menurunkan tingkatnya sebelum perbaikan tayang dan lulus Langkah 5.
 
 Definisi di tabel ini menang atas tingkat yang tertulis di modul. Tingkat di modul adalah titik awal. Kalau definisi di tabel menghasilkan tingkat lain, pakai tingkat dari tabel dan tulis alasannya di temuan dalam satu kalimat. Contoh: celah "high" dari `npm audit` di library yang hanya dipakai untuk memanggil layanan tepercaya, dan tidak bisa dipicu orang luar, menjadi Sedang.
 
