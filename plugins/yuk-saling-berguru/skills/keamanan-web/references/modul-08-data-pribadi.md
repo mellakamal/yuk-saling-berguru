@@ -28,6 +28,11 @@ Rujukan: ASVS V14 (Data Protection), ASVS V11 (Cryptography). Top 10:2025 A01 da
 - **Lulus jika:** pengguna tahu langkah menghapus data satu pelanggan dari database, cadangan berikutnya, dan layanan pihak ketiga (form, email marketing).
 - **Tingkat kalau gagal:** Rendah.
 
+## DAT-11. Data identitas dan keuangan dilindungi lebih ketat
+- **Cara:** cari kolom database berisi nomor identitas (NIK, nomor paspor), nomor rekening, NPWP, tanggal lahir, atau dokumen identitas.
+- **Lulus jika:** kolom itu dienkripsi di tingkat kolom atau di aplikasi, kuncinya disimpan terpisah dari database, dan hanya peran yang benar-benar butuh yang bisa membacanya. Di tampilan, nomor ditampilkan sebagian (misalnya 4 digit terakhir).
+- **Tingkat kalau gagal:** Sedang. Tinggi kalau peran yang tidak butuh tetap bisa membacanya.
+
 ## Pembayaran
 
 ## DAT-07. Website tidak menyentuh data kartu

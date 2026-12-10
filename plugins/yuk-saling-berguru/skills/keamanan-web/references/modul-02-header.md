@@ -32,6 +32,7 @@ Header diperiksa pada respons akhir halaman utama, setelah semua pengalihan. Tem
 - **Tingkat kalau gagal:** Rendah.
 
 ## HDR-07. Content-Security-Policy (CSP)
+- **Cara memeriksa:** selain header di respons, baca tempat header dipasang di proyek: `helmet(...)`, `next.config`, `vercel.json`, `_headers`, `.htaccess`, atau konfigurasi Nginx. Cari pengaturan yang mematikan CSP, misalnya `contentSecurityPolicy: false`, dan tulis lokasinya sebagai bukti.
 - **Cara menyusun:** daftar domain diambil dari tiga sumber: kode proyek, daftar jaringan di browser, dan hasil `cek-luar.mjs`. Dilarang menebak domain.
 - **Pemasangan bertahap:**
   1. Pasang sebagai `Content-Security-Policy-Report-Only`.

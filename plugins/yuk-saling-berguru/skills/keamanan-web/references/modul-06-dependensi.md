@@ -5,7 +5,7 @@ Rujukan: ASVS V15 (Secure Coding and Architecture), ASVS V3 (Web Frontend Securi
 ## DEP-01. Tidak ada celah yang diketahui di dependensi
 - **Cara:** jalankan perintah audit sesuai proyek: `npm audit --omit=dev`, `pnpm audit --prod`, `yarn npm audit`, `composer audit`, `pip-audit`. Untuk WordPress, cek versi inti, tema, dan plugin di dasbor.
 - **Lulus jika:** tidak ada celah tingkat critical atau high di dependensi yang ikut ke produksi.
-- **Tingkat kalau gagal:** ikuti tingkat dari hasil audit. Critical menjadi Kritis, high menjadi Tinggi, moderate menjadi Sedang, low menjadi Rendah.
+- **Tingkat kalau gagal:** titik awalnya mengikuti hasil audit (critical menjadi Kritis, high menjadi Tinggi, moderate menjadi Sedang, low menjadi Rendah). Lalu cek apakah bagian library yang bercelah bisa dipicu orang luar di aplikasi ini. Kalau tidak bisa, turunkan satu tingkat dan tulis alasannya, sesuai aturan di bagian Tingkat temuan pada SKILL.md.
 - **Perbaikan:** naikkan versi sekecil mungkin yang sudah memperbaiki celah. Kenaikan versi mayor wajib minta persetujuan pengguna dan diuji, karena bisa merusak fitur.
 
 ## DEP-02. Lockfile ada dan dipakai

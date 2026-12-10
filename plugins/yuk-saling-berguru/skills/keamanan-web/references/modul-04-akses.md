@@ -27,8 +27,12 @@ Modul ini berisi uji aktif. Uji aktif (AKS-02, AKS-03, AKS-05) hanya boleh dijal
 
 ## AKS-05. Batas percobaan login
 - **Cara:** baca kode login. Di lokal atau staging, kirim 10 percobaan login gagal berturut-turut.
-- **Lulus jika:** ada batas permintaan per akun dan per alamat IP, misalnya paling banyak 10 percobaan gagal per 15 menit, lalu diperlambat atau ditahan sementara.
-- **Tingkat kalau gagal:** Tinggi.
+- **Lulus jika:** semua syarat ini terpenuhi.
+  - Ada batas per alamat IP, misalnya paling banyak 10 percobaan gagal per 15 menit.
+  - Ada batas per akun, karena penyerang bisa berganti IP. Batas per akun wajib berupa jeda yang makin lama (misalnya 1 menit, lalu 5 menit, lalu 15 menit), bukan kunci permanen, supaya orang luar tidak bisa mengunci pemilik akun dengan sengaja.
+  - Login berhasil setelah jeda tetap bisa dilakukan pemilik akun, dan admin punya cara membuka jeda.
+  - Kalau aplikasi mengirim email, pemilik akun diberi tahu setelah 10 percobaan gagal.
+- **Tingkat kalau gagal:** Tinggi kalau tidak ada batas sama sekali. Sedang kalau hanya ada salah satu (per IP atau per akun).
 
 ## AKS-06. Sesi
 - **Lulus jika:** semua syarat ini terpenuhi.
@@ -59,3 +63,12 @@ Modul ini berisi uji aktif. Uji aktif (AKS-02, AKS-03, AKS-05) hanya boleh dijal
 ## AKS-11. Halaman admin CMS (profil CMS)
 - **Lulus jika:** nama login admin bukan `admin`, plugin pembatas percobaan login aktif atau hosting sudah membatasinya, dan pengguna tidak dikenal tidak bisa mendaftar sebagai Editor atau Administrator.
 - **Tingkat kalau gagal:** Sedang.
+
+## AKS-12. Setiap peran hanya melihat data dalam lingkupnya
+- **Cara:**
+  1. Cari aturan bisnis tentang siapa boleh melihat apa di file pegangan proyek (`BLUEPRINT.md`, `CLAUDE.md`, `README.md`) atau tanyakan ke pengguna. Contoh aturan: koordinator hanya melihat unitnya sendiri, mentor hanya melihat anak didiknya.
+  2. Tulis matriks: peran di baris, jenis data di kolom, isinya "semua", "hanya miliknya", "hanya unitnya", atau "tidak boleh".
+  3. Untuk setiap pintu di daftar AKS-01, cek bahwa kueri datanya menyaring sesuai matriks.
+  4. Beri perhatian khusus ke pintu yang menggabungkan banyak data sekaligus: laporan, ekspor, pencarian, dasbor ringkasan, dan fitur AI yang diberi konteks dari database.
+- **Lulus jika:** tidak ada pintu yang mengembalikan data di luar lingkup peran pemanggil.
+- **Tingkat kalau gagal:** Tinggi. Kritis kalau datanya keuangan atau data pribadi dan bisa diambil oleh akun biasa.

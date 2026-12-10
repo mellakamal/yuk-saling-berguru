@@ -14,9 +14,16 @@ Struktur wajib, berurutan:
 Langkah bernomor, hanya kalau ada. Contoh: rotasi kunci, menyalakan 2FA, persetujuan di panel hosting. Bagian ini ditaruh di atas karena tindakannya tidak bisa dikerjakan Claude.
 
 ### 3. Tabel temuan
-| Kode | Judul | Tingkat | Rujukan |
-|---|---|---|---|
-| RHS-01 | Kunci API tertulis di file JS publik | Kritis | ASVS V13, A02 |
+| Kode | Judul | Tingkat | Status | Rujukan |
+|---|---|---|---|---|
+| RHS-01 | Kunci API tertulis di file JS publik | Kritis | Terbuka | ASVS V13, A02 |
+
+Kolom Status hanya boleh berisi satu dari lima nilai ini:
+- **Terbuka**: belum dikerjakan.
+- **Diperbaiki di kode**: sudah diubah di proyek, belum tayang.
+- **Tayang dan terverifikasi**: sudah tayang dan lulus pemeriksaan ulang (Langkah 5).
+- **Risiko diterima**: pengguna memutuskan tidak memperbaiki, tercatat di file catatan dengan tanggal kedaluwarsa.
+- **Perlu keputusan**: perbaikannya mengubah perilaku yang dirasakan pengguna web, jadi menunggu keputusan pemilik.
 
 ### 4. Rincian temuan
 Satu blok per temuan, tujuh hal sesuai "Format temuan" di SKILL.md.
@@ -31,7 +38,10 @@ Hal yang belum terbukti, masing-masing dengan alasan kenapa mencurigakan dan car
 | 04 Akses dan login | Tidak bisa diperiksa | Tidak ada akses ke staging |
 | Aplikasi tim di app.contoh.com | Di luar cakupan | Kode tidak ada di folder proyek |
 
-### 7. Pertanyaan
+### 7. Catatan untuk skill
+Hanya diisi kalau ada: butir yang tidak jelas, hasil skrip yang ternyata salah setelah dicek manual, dan temuan berkode `LAIN`. Bagian ini membantu pemilik skill memperbaikinya.
+
+### 8. Pertanyaan
 Satu pertanyaan bernomor dengan instruksi jawaban yang jelas. Contoh:
 "1. Temuan mana yang boleh diperbaiki sekarang? Jawab dengan kode temuan, misalnya `RHS-01, HDR-02`, atau tulis `semua`."
 

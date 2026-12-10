@@ -297,7 +297,15 @@ async function main() {
   for (const x of ragu) catat("RHS-01", "PERLU DICEK", x.nama, samarkan(x.nilai));
   if (!rahasia.length && !ragu.length) catat("RHS-01", "LULUS", "Tidak terlihat rahasia di halaman utama dan file JS dari domain sendiri");
 
-  const email = [...new Set(semuaTeks.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [])].filter((e) => !/\.(png|jpe?g|gif|webp|svg|css|js)$/i.test(e) && !/example|sentry|w3\.org/i.test(e));
+  const emailSemua = new Set();
+  const emailContoh = new Set();
+  for (const m of semuaTeks.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)) {
+    const e = m[0];
+    if (/\.(png|jpe?g|gif|webp|svg|css|js)$/i.test(e) || /example|sentry|w3\.org/i.test(e)) continue;
+    if (/placeholder\s*[:=]\s*["'`]?$/i.test(semuaTeks.slice(Math.max(0, m.index - 30), m.index))) emailContoh.add(e);
+    else emailSemua.add(e);
+  }
+  const email = [...emailSemua].filter((e) => !emailContoh.has(e));
   if (email.length) catat("PUB-04", "PERLU DICEK", "Alamat email di kode. Pastikan memang untuk publik.", email.slice(0, 8).join(" "));
   const internal = [...new Set(semuaTeks.match(/https?:\/\/(?:localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|[a-z0-9-]+\.(?:local|internal|lan))(?::\d+)?[^\s"'<>)]*/gi) || [])];
   if (internal.length) catat("PUB-04", "TEMUAN", "Alamat internal atau lokal ikut di kode", internal.slice(0, 5).join(" "));
@@ -312,7 +320,7 @@ async function main() {
   }
   const rs = await minta(akhir.origin + "/.well-known/security.txt");
   if (rs.status === 200 && /contact\s*:/i.test(rs.body)) catat("HDR-11", "LULUS", "security.txt ada");
-  else catat("HDR-11", "INFO", "security.txt belum ada. Butir HDR-11 hanya berlaku untuk profil Aplikasi, CMS, dan Backend jadi.");
+  else catat("HDR-11", "PERLU DICEK", "security.txt belum ada. Jadi temuan Rendah untuk profil Aplikasi, CMS, dan Backend jadi. Untuk profil lain, abaikan.");
 
   // 10. Khusus WordPress.
   if (/wp-content|wp-includes/i.test(html)) {

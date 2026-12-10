@@ -24,7 +24,7 @@ Sebagian besar butir sudah dijalankan `scripts/cek-luar.mjs`. Hasil skrip wajib 
 
 ## PUB-04. Kode yang dikirim ke browser bersih dari catatan internal
 - **Cara:** unduh setiap halaman utama dan semua file JS dan CSS dari domain sendiri. Cari komentar HTML `<!--`, komentar `/* */` dan `//` yang berisi kalimat (bukan lisensi), `<meta name="generator"`, nama alat, nama folder kerja, nama orang atau tim, alamat email pribadi, nomor HP, alamat sistem internal (subdomain admin, halaman login aplikasi lain, alamat IP).
-- **Lulus jika:** tidak ditemukan satu pun. Komentar lisensi (`/*! ... */`) dari library pihak ketiga boleh.
+- **Lulus jika:** tidak ditemukan satu pun. Komentar lisensi (`/*! ... */`) dari library pihak ketiga boleh. Email contoh di atribut `placeholder` isian form (misalnya `nama@domain.com`) bukan temuan.
 - **Tingkat kalau gagal:** Sedang. Naik ke Tinggi kalau menyebut alamat panel admin atau aplikasi internal yang bisa dibuka.
 
 ## PUB-05. Source map tidak ikut tayang

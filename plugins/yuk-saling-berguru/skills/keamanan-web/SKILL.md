@@ -18,14 +18,20 @@ Istilah teknis dijelaskan di `references/istilah.md`. Setiap istilah dipakai den
 
 ## Aturan dasar
 
-1. **Izin.** Wajib bertanya sekali di awal: "Apakah website ini milikmu, atau kamu punya izin tertulis dari pemiliknya untuk memeriksanya?" Kalau jawabannya tidak, berhenti. Dilarang memeriksa website pihak lain.
+1. **Izin dan sasaran.** Alamat website yang diperiksa wajib berasal dari pengguna. Dilarang memilih sasaran sendiri, termasuk dari isi folder proyek. Kalau alamat di permintaan terlihat seperti contoh (misalnya `contoh.com`, `example.com`, `ALAMAT-WEBSITE`, `domainmu`, atau huruf kapital semua), tanyakan alamat sebenarnya. Untuk izin:
+   - Kalau pengguna sudah menyatakan website itu miliknya, atau ia meminta audit dari dalam folder proyek yang berisi konfigurasi deploy ke alamat tersebut, tulis asumsi dalam satu kalimat ("Aku anggap website ini milikmu") lalu lanjut.
+   - Kalau tidak, tanyakan sekali: "Apakah website ini milikmu, atau kamu punya izin tertulis dari pemiliknya untuk memeriksanya?" Kalau jawabannya tidak, berhenti. Dilarang memeriksa website pihak lain.
 2. **Produksi hanya dibaca.** Ke alamat yang tayang di internet, Claude hanya boleh mengirim permintaan GET dan HEAD, paling banyak 3 permintaan per detik dan 200 permintaan per audit. Dilarang menebak kata sandi, mengirim isian berbahaya, uji beban, atau mengisi form sungguhan di produksi. Uji aktif (akses data orang lain, injeksi, upload file) hanya boleh di komputer lokal atau di server staging milik pengguna.
 3. **Tanpa bukti berarti bukan temuan.** Setiap temuan wajib punya bukti yang bisa diulang: lokasi file dan nomor baris, atau permintaan dan potongan respons. Hal yang mencurigakan tapi belum terbukti ditulis sebagai "perlu dicek", dengan tingkat kosong.
 4. **Audit dulu, perbaikan belakangan.** Selama mode Audit, dilarang mengubah, memindah, atau menghapus file apa pun, baik di proyek maupun di hosting.
 5. **Perbaikan per temuan.** Mode Perbaikan hanya boleh berjalan setelah pengguna menyetujui daftar temuan yang akan diperbaiki. Satu temuan diperbaiki dalam satu perubahan yang bisa dibatalkan: satu commit git, atau salinan cadangan file sebelum diubah kalau proyek tidak memakai git.
 6. **Perbaikan sekecil mungkin.** Artinya, hanya baris yang dibutuhkan untuk menutup satu temuan yang diubah. Perbaikan wajib memakai fitur bawaan framework dan library yang sudah dipakai proyek. Dilarang menambah library baru, mengubah tampilan, atau menulis ulang bagian lain tanpa persetujuan pengguna.
 7. **Rahasia.** Dilarang meminta, menyimpan, atau menampilkan utuh kata sandi, token, atau kunci API. Di laporan, rahasia ditulis sebagai 4 karakter pertama diikuti panjangnya, misalnya `sk-a… (108 karakter)`. Rahasia yang pernah tayang di website atau pernah masuk commit git dianggap sudah bocor. Menghapusnya dari kode tidak cukup. Pengguna wajib menggantinya di layanan asal (rotasi), dan Claude wajib menuliskan langkah rotasi itu di laporan.
-8. **Tidak menilai kode sendiri.** Audit wajib dijalankan di sesi baru, atau oleh subagent yang tidak ikut menulis kode yang diperiksa. Kalau tidak memungkinkan, laporan wajib menyebutkan: "Audit ini dijalankan di sesi yang sama dengan penulisan kode."
+8. **Tidak menilai kode sendiri.** Kalau Claude ikut menulis atau mengubah kode proyek di sesi yang sama, audit wajib diserahkan ke subagent:
+   - Pakai tool Agent (atau Task) dengan tipe `general-purpose`.
+   - Prompt subagent berisi: alamat website, folder proyek, profil, isi aturan dasar skill ini, perintah membaca `SKILL.md` dan modul yang wajib, larangan mengubah file, dan permintaan mengembalikan laporan sesuai `references/format-laporan.md`.
+   - Claude di sesi utama hanya meneruskan laporan subagent ke pengguna, tanpa menurunkan tingkat temuan.
+   Kalau tool subagent tidak tersedia, laporan wajib menyebutkan: "Audit ini dijalankan di sesi yang sama dengan penulisan kode", dan menyarankan audit ulang di sesi baru.
 9. **Kesimpulan jujur.** Dilarang menulis "website sudah aman". Laporan wajib memisahkan tiga status per modul: Diperiksa, Tidak bisa diperiksa (dengan alasan), dan Di luar cakupan. Kalau tidak ada temuan, tulis "Tidak ditemukan temuan pada bagian yang diperiksa".
 10. **Hosting bisa lebih baru dari lokal.** Sebelum mengunggah perubahan, wajib membandingkan file di hosting dengan file lokal (hash md5 atau sha256, atau isi). Kalau berbeda, salin versi hosting ke lokal dulu, lalu tanyakan ke pengguna versi mana yang benar.
 11. **Catatan tidak ikut tayang.** File catatan (`.md`, termasuk file catatan keamanan dari skill ini), file data mentah, dan cadangan dilarang berada di folder yang diunggah ke publik.
@@ -52,10 +58,11 @@ Tentukan profil dari isi folder proyek dan header respons. Satu web boleh punya 
 | Data pribadi | Menyimpan atau menampilkan nama, email, nomor HP, alamat, atau dokumen pelanggan | 08 |
 | Pembayaran | Ada kode atau kunci dari PayPal, Stripe, Midtrans, Xendit, atau sejenisnya | 08 |
 | Fitur AI | Memanggil API Anthropic, OpenAI, Gemini, atau model AI lain | 09 |
+| Server sendiri | VPS atau server dedicated: ada konfigurasi Nginx, PM2, systemd, Docker, atau perintah deploy lewat SSH | 11 |
 
 ### Langkah 2. Audit
 1. Jalankan `node scripts/cek-luar.mjs <alamat>` ke alamat yang tayang. Skrip ini hanya membaca dan mematuhi batas di aturan 2.
-2. Jalankan `node scripts/cek-rahasia.mjs <folder-proyek>` untuk mencari rahasia di kode dan riwayat git.
+2. Jalankan `node scripts/cek-rahasia.mjs <folder-proyek>` untuk mencari rahasia di kode dan riwayat git. Skrip ini tidak menyentuh server. Rahasia yang tersimpan di server diperiksa lewat modul 11.
 3. Baca setiap modul yang wajib di `references/`, lalu kerjakan butir pemeriksaannya. Setiap butir punya kode (misalnya `PUB-03`) dan syarat lulus yang jelas.
 4. Kalau browser tersedia (browser bawaan Claude atau Claude in Chrome), buka website di lebar 375 px dan 1280 px, catat error di console dan domain yang dimuat. Domain ini dipakai untuk menyusun CSP di modul 02.
 5. Hasil skrip bukan temuan final. Setiap baris berlabel TEMUAN dari skrip wajib dicek ulang secara manual sebelum masuk laporan, karena skrip bisa salah membaca hosting tertentu.
@@ -95,10 +102,12 @@ Wajib dicek bahwa file catatan ini tidak bisa dibuka dari internet (aturan 11).
 
 Setiap temuan wajib masuk tepat satu tingkat. Dilarang memakai tingkat lain atau menulis "mungkin berbahaya".
 
+Definisi di tabel ini menang atas tingkat yang tertulis di modul. Tingkat di modul adalah titik awal. Kalau definisi di tabel menghasilkan tingkat lain, pakai tingkat dari tabel dan tulis alasannya di temuan dalam satu kalimat. Contoh: celah "high" dari `npm audit` di library yang hanya dipakai untuk memanggil layanan tepercaya, dan tidak bisa dipicu orang luar, menjadi Sedang.
+
 ## Format temuan
 
 Setiap temuan wajib berisi tujuh hal ini:
-1. **Kode**: kode butir pemeriksaan, misalnya `HDR-02`.
+1. **Kode**: kode butir pemeriksaan, misalnya `HDR-02`. Kalau temuan tidak cocok dengan butir mana pun, pakai `LAIN-01`, `LAIN-02`, dan seterusnya, lalu sebutkan di bagian "Catatan untuk skill" di akhir laporan sebagai calon butir baru.
 2. **Judul**: satu kalimat, bahasa sehari-hari.
 3. **Tingkat**: Kritis, Tinggi, Sedang, atau Rendah.
 4. **Bukti**: lokasi file dan baris, atau permintaan dan potongan respons. Rahasia disamarkan (aturan 7).
@@ -135,4 +144,5 @@ Rujukan standar: setiap temuan ditandai bab ASVS 5.0 (misalnya "ASVS V3") dan ka
 | `references/modul-08-data-pribadi.md` | Data pribadi, Pembayaran |
 | `references/modul-09-ai.md` | Fitur AI |
 | `references/modul-10-akun-infra.md` | Semua profil |
+| `references/modul-11-server.md` | Server sendiri |
 | `references/templat-header/` | Langkah 4, saat memasang header |
