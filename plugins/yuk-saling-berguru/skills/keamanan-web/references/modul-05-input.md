@@ -25,7 +25,10 @@ Uji aktif di modul ini hanya boleh di lokal atau staging (aturan 2). Di produksi
   - Nama file diganti oleh server.
   - File disimpan di luar folder yang bisa menjalankan kode, atau di layanan penyimpanan terpisah.
   - Ekstensi `.php`, `.phtml`, `.html`, `.svg`, `.js` ditolak kecuali memang dibutuhkan dan disajikan sebagai unduhan.
-- **Tingkat kalau gagal:** Kritis kalau file yang diunggah bisa dijalankan di server. Tinggi untuk yang lain.
+- **Tingkat kalau gagal:**
+  - Kritis kalau file yang diunggah bisa dijalankan di server.
+  - Tinggi kalau orang tanpa login bisa mengunggah, atau file disajikan dari domain utama tanpa jenis file tetap dan tanpa `nosniff`.
+  - Rendah kalau yang kurang hanya pengecekan isi file, sedangkan unggahan butuh login, nama file diacak, ukuran dibatasi, dan file disajikan dengan jenis tetap dan `nosniff`.
 
 ## INP-05. Tidak ada SSRF
 - **Cara:** cari fitur yang mengambil alamat dari isian pengguna (pratinjau tautan, impor dari URL, webhook, jembatan).

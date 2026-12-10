@@ -4,6 +4,8 @@ Rujukan: ASVS V13 (Configuration), ASVS V15 (Secure Coding and Architecture). To
 
 Modul ini dipakai kalau website atau aplikasi berjalan di VPS atau server yang dikelola sendiri. Pemeriksaan dijalankan lewat SSH dengan perintah yang hanya membaca. Login SSH dikerjakan pengguna sendiri, atau memakai kunci SSH yang sudah ada di komputernya. Dilarang meminta kata sandi server.
 
+Kalau tidak ada akses SSH saat audit, semua butir SRV ditulis di bagian Perlu dicek dengan status "Belum diverifikasi". Dokumen server di proyek hanya dipakai sebagai petunjuk, bukan bukti (lihat Langkah 2 di SKILL.md). Butir yang bisa dicek dari luar (SRV-08 lewat header, port terbuka lewat permintaan ke port umum) tetap dicek.
+
 Semua perubahan di server termasuk mode Perbaikan (aturan 4 dan 5). Perubahan yang bisa memutus akses (SSH, firewall) wajib dikerjakan dengan urutan aman di SRV-01 dan SRV-02, dan wajib disetujui pengguna per paket kerja.
 
 ## SRV-01. Login SSH hanya dengan kunci
@@ -32,7 +34,7 @@ Semua perubahan di server termasuk mode Perbaikan (aturan 4 dan 5). Perubahan ya
 ## SRV-05. Aplikasi tidak berjalan sebagai root
 - **Cara:** `ps -eo user,comm,args | grep -Ei 'node|php-fpm|python|gunicorn|pm2' | grep -v grep`
 - **Lulus jika:** proses aplikasi berjalan sebagai pengguna khusus tanpa hak root. Hanya proses master Nginx yang boleh root.
-- **Tingkat kalau gagal:** Sedang. Tinggi kalau aplikasi juga punya fitur upload file atau menjalankan perintah sistem.
+- **Tingkat kalau gagal:** Sedang. Naik ke Tinggi hanya kalau di audit yang sama ada temuan lain yang membuka jalan menjalankan kode di server (misalnya INP-04 tingkat Kritis atau INP-08). Adanya fitur upload saja tidak menaikkan tingkat.
 
 ## SRV-06. Rahasia di server terlindungi
 - **Cara:** cari file rahasia aplikasi (`.env`, file konfigurasi, file kunci). Cek izin dan pemiliknya dengan `stat -c '%a %U %n' <file>`. Cek file itu tidak berada di dalam folder yang disajikan web.

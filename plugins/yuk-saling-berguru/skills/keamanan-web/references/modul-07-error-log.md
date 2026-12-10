@@ -4,7 +4,7 @@ Rujukan: ASVS V16 (Security Logging and Error Handling). Top 10:2025 A09 (Securi
 
 ## ERR-01. Pesan error tidak membuka detail teknis
 - **Cara:** di lokal atau staging dengan pengaturan produksi, picu error: alamat yang tidak ada, isian dengan format salah, permintaan tanpa isian wajib. Di produksi, cukup minta alamat yang tidak ada.
-- **Lulus jika:** pengunjung hanya melihat pesan umum. Tidak ada stack trace, kueri SQL, lokasi file di server, atau versi software.
+- **Lulus jika:** pengunjung hanya melihat pesan umum. Tidak ada stack trace, kueri SQL, lokasi file di server, atau versi software. Halaman bawaan framework yang hanya menampilkan alamat yang diminta (misalnya "Cannot GET /alamat" dari Express) lulus. Kalau halaman bawaan menyebut nama atau versi framework, tulis sebagai PUB-07 tingkat Rendah.
 - **Tingkat kalau gagal:** Sedang. Tinggi kalau pesan berisi kueri, rahasia, atau data pengguna lain.
 
 ## ERR-02. Mode debug mati di produksi

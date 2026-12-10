@@ -70,6 +70,9 @@ if (adaGit) {
     if (dilacak) catat("RHS-02", "TEMUAN", `${f} dilacak git, jadi ikut ke repositori`);
     else if (!diabaikan) catat("RHS-02", "TEMUAN", `${f} belum tercantum di .gitignore`);
   }
+  for (const f of fileEnv) {
+    if (!hasil.some((h) => h.pesan.includes(f))) catat("RHS-02", "INFO", `${f} ditemukan, tidak dilacak git, dan tidak berisi pola kunci yang dikenali. Isinya tetap rahasia, jangan ikut diunggah.`);
+  }
 } else if (fileEnv.length) {
   catat("RHS-02", "INFO", `Folder ini bukan repositori git. Pastikan ${fileEnv.join(", ")} tidak ikut diunggah ke hosting.`);
 }
@@ -119,6 +122,6 @@ if (modeJson) {
     }
     console.log("");
   }
-  console.log("Rahasia di file .env ditandai PERLU DICEK karena memang tempatnya, selama file itu tidak ikut ke git dan hosting.");
+  console.log("Kunci yang dikenali di file .env ditandai PERLU DICEK karena .env memang tempatnya, selama file itu tidak ikut ke git dan hosting.");
   console.log("Setiap rahasia berlabel TEMUAN wajib dirotasi di layanan asalnya. Menghapusnya dari kode tidak cukup.");
 }
