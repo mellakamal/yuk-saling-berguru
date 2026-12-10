@@ -1,0 +1,19 @@
+Templat untuk Vercel. Gabungkan bagian "headers" ke vercel.json di folder utama proyek. Kalau vercel.json sudah punya "headers", tambahkan objek ini ke daftar yang ada, jangan menimpa.
+Untuk proyek Next.js, header lebih baik dipasang lewat next.config (lihat nodejs.md), dan pilih salah satu saja agar tidak dobel.
+Vercel otomatis memakai HTTPS. File di luar folder output build tidak tayang, tapi file di folder public/ tetap tayang. Jangan taruh catatan atau data mentah di public/.
+
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Content-Security-Policy-Report-Only", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'" }
+      ]
+    }
+  ]
+}

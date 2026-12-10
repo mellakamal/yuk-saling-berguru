@@ -1,0 +1,59 @@
+# Templat untuk Apache dan LiteSpeed (cPanel, Hostinger, Niagahoster, Rumahweb, dan sejenisnya).
+# Sisipkan ke .htaccess di folder publik. Dilarang menimpa aturan lama, terutama aturan WordPress dan pengalihan.
+# Baris bertanda # tidak terkirim ke browser dan .htaccess tidak bisa dibuka dari luar, jadi catatan di sini boleh.
+# Setelah memasang, buka website. Kalau muncul "500 Internal Server Error", hapus blok terakhir yang ditambah lalu cek modul yang tidak tersedia.
+
+# 1. HTTPS wajib (HDR-01). Lewati kalau hosting sudah punya tombol "Force HTTPS" yang aktif.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# 2. Daftar isi folder ditutup (PUB-03).
+Options -Indexes
+
+# 3. File tersembunyi, catatan, cadangan, dan source map ditolak (PUB-01, PUB-02, PUB-05).
+#    Folder .well-known tetap terbuka untuk sertifikat SSL dan security.txt.
+#    Kalau website sengaja membagikan file .zip, hapus zip dari daftar.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+  RewriteRule \.(md|markdown|bak|old|orig|swp|sql|zip|tar|gz|7z|rar|log|map|env|ini|sh|lock|yml|yaml)$ - [F,L,NC]
+  RewriteRule (^|/)(composer|package|package-lock|tsconfig)\.json$ - [F,L,NC]
+</IfModule>
+
+# 4. Opsional: tolak semua file .json kecuali manifest.
+#    Pakai hanya kalau sudah dicek bahwa halaman tidak memuat file .json (animasi Lottie, data galeri, terjemahan).
+#    Cara cek: buka setiap halaman, lihat tab Network di browser, filter "json".
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{REQUEST_URI} !(^|/)(site\.)?manifest\.json$ [NC]
+#   RewriteRule \.json$ - [F,L,NC]
+# </IfModule>
+
+# 5. Header pengaman (modul 02).
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # CSP: mulai sebagai Report-Only, ikuti langkah HDR-07.
+  # Ganti daftar domain dengan domain yang benar-benar dipakai. Contoh di bawah untuk Google Fonts dan Formspree.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+</IfModule>
+
+# 6. Versi PHP tidak tampil (PUB-07). Cara yang lebih pasti: matikan expose_php di menu
+#    "Select PHP Version" atau "MultiPHP INI Editor" pada cPanel.
+
+# 7. Opsional: tolak robot pengumpul data AI (PUB-09). Hanya menahan robot yang jujur menyebut namanya.
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{REQUEST_URI} !^/robots\.txt$
+#   RewriteCond %{HTTP_USER_AGENT} (GPTBot|ClaudeBot|anthropic-ai|CCBot|Bytespider|meta-externalagent|cohere-ai|Diffbot|ImagesiftBot|img2dataset) [NC]
+#   RewriteRule ^ - [F,L]
+# </IfModule>
